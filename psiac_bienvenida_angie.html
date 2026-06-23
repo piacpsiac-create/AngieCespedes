@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angie Céspedes · PSIAC · Bienvenida</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root{--cream:#F5F0E1;--sand:#D4C5A9;--sage:#8FAF7E;--olive:#5E7A5E;--mocha:#6B5E4E;--forest:#2D3B2D}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--cream);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--forest);min-height:100vh}
+.app{max-width:600px;margin:0 auto;min-height:100vh}
+.scr{display:none;padding:1.75rem 1.25rem 4rem;flex-direction:column;min-height:100vh}
+.scr.on{display:flex}
+.prog-wrap{margin-bottom:1.5rem}
+.prog-track{height:3px;background:var(--sand);border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;background:var(--sage);border-radius:99px;transition:width .4s}
+.prog-meta{display:flex;justify-content:space-between;margin-top:5px;font-size:11px;color:var(--mocha)}
+.eyebrow{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin-bottom:5px}
+.sec-title{font-size:20px;font-weight:500;color:var(--forest);line-height:1.3;margin-bottom:.5rem}
+.sec-sub{font-size:13px;color:var(--mocha);line-height:1.75;margin-bottom:1.25rem}
+.card{background:#fff;border-radius:14px;border:.5px solid var(--sand);padding:1.2rem;margin-bottom:10px}
+.card-title{font-size:13px;font-weight:500;color:var(--forest);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.card-title i{font-size:15px;color:var(--sage)}
+.card-body{font-size:13px;line-height:1.75;color:var(--mocha)}
+.card-body p{margin-bottom:.6rem}
+.card-body p:last-child{margin-bottom:0}
+.hl{background:var(--cream);border-left:3px solid var(--sage);border-radius:0 8px 8px 0;padding:10px 13px;margin:10px 0;font-size:13px;color:var(--olive);line-height:1.65}
+.warn-box{background:#fff8f0;border-left:3px solid var(--mocha);border-radius:0 10px 10px 0;padding:11px 13px;margin-top:8px;font-size:13px;color:var(--mocha);line-height:1.65}
+.info-box{background:#f0f7ec;border-left:3px solid var(--sage);border-radius:0 10px 10px 0;padding:11px 13px;margin-top:8px;font-size:13px;color:var(--olive);line-height:1.65}
+.hero-top{text-align:center;padding:1rem 0 1.25rem}
+.photo-ring{width:108px;height:108px;border-radius:50%;border:3px solid var(--sage);margin:0 auto 1rem;overflow:hidden;background:var(--sand);box-shadow:0 4px 20px rgba(45,59,45,.12)}
+.photo-ring img{width:100%;height:100%;object-fit:cover;object-position:top}
+.hero-name{font-size:22px;font-weight:500;color:var(--forest);margin-bottom:3px}
+.hero-role{font-size:11px;color:var(--olive);letter-spacing:.03em;margin-bottom:8px;line-height:1.6}
+.psiac-tag{display:inline-block;background:var(--forest);color:var(--cream);font-size:10px;padding:3px 12px;border-radius:99px}
+.badge-row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:1rem 0}
+.badge{font-size:11px;padding:4px 12px;border-radius:99px;background:#fff;border:.5px solid var(--sand);color:var(--mocha);display:flex;align-items:center;gap:5px}
+.badge i{font-size:12px;color:var(--sage)}
+.letter{background:#fff;border-radius:16px;border:.5px solid var(--sand);padding:1.5rem;margin:1.25rem 0;box-shadow:0 2px 12px rgba(45,59,45,.06)}
+.letter-saludo{font-size:17px;font-weight:500;color:var(--forest);margin-bottom:.85rem}
+.letter-body{font-size:14px;line-height:1.85;color:var(--mocha)}
+.letter-body p{margin-bottom:.75rem}
+.letter-body p:last-child{margin-bottom:0}
+.letter-firma{font-size:13px;color:var(--olive);font-style:italic;margin-top:1rem}
+.rights-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.right-card{background:var(--cream);border-radius:10px;padding:11px;border:.5px solid var(--sand)}
+.right-card i{font-size:16px;color:var(--sage);margin-bottom:5px;display:block}
+.right-card strong{display:block;font-size:12px;font-weight:500;color:var(--forest);margin-bottom:3px}
+.right-card span{font-size:11px;color:var(--mocha);line-height:1.5}
+.duty{display:flex;gap:10px;padding:10px 0;border-bottom:.5px solid #f0ebe0;align-items:flex-start;font-size:13px;color:var(--mocha);line-height:1.65}
+.duty:last-child{border-bottom:none;padding-bottom:0}
+.duty-dot{width:22px;height:22px;border-radius:50%;background:var(--cream);border:.5px solid var(--sage);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.duty-dot i{font-size:11px;color:var(--sage)}
+.pol{display:flex;gap:10px;padding:11px 0;border-bottom:.5px solid #f0ebe0;align-items:flex-start}
+.pol:last-child{border-bottom:none;padding-bottom:0}
+.pol-icon{width:30px;height:30px;border-radius:8px;background:var(--cream);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;color:var(--olive)}
+.pol strong{display:block;font-size:13px;font-weight:500;color:var(--forest);margin-bottom:2px}
+.pol span{font-size:12px;color:var(--mocha);line-height:1.6}
+.tipo-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1rem}
+.tipo-btn{border-radius:12px;border:1.5px solid var(--sand);background:#fff;padding:1rem .85rem;cursor:pointer;text-align:left;transition:all .2s;font-family:inherit}
+.tipo-btn:hover{border-color:var(--sage);background:var(--cream)}
+.tipo-btn.sel{border-color:var(--olive);background:#f0f7ec}
+.tipo-btn i{font-size:20px;margin-bottom:6px;display:block}
+.ti1{color:#534AB7}.ti2{color:#0F6E56}.ti3{color:#993C1D}.ti4{color:#854F0B}
+.tipo-btn strong{display:block;font-size:13px;font-weight:500;color:var(--forest);margin-bottom:2px}
+.tipo-btn span{font-size:11px;color:var(--mocha);line-height:1.4}
+.ethics-box{background:#f0f7ec;border-radius:12px;border:.5px solid var(--sage);padding:1rem;margin-bottom:10px}
+.ethics-title{font-size:12px;font-weight:500;color:var(--olive);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.ethics-pills{display:flex;flex-wrap:wrap;gap:6px}
+.epill{font-size:11px;padding:3px 10px;border-radius:99px;background:#fff;border:.5px solid var(--sage);color:var(--olive)}
+.consent-box{background:#f8f6f0;border-radius:12px;border:.5px solid var(--sand);padding:1.1rem;margin-bottom:10px}
+.cs-title{font-size:12px;font-weight:500;color:var(--olive);margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
+.cs-item{font-size:13px;color:var(--mocha);padding:7px 0;border-bottom:.5px solid var(--sand);line-height:1.6;display:flex;gap:8px;align-items:flex-start}
+.cs-item:last-child{border-bottom:none;padding-bottom:0}
+.cs-item i{color:var(--sage);font-size:13px;flex-shrink:0;margin-top:2px}
+.chk-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;cursor:pointer}
+.chk-row input{margin-top:2px;width:17px;height:17px;accent-color:var(--olive);flex-shrink:0;cursor:pointer}
+.chk-row label{font-size:13px;color:var(--mocha);line-height:1.65;cursor:pointer}
+.success-card{display:none;background:#fff;border-radius:16px;border:.5px solid var(--sand);padding:2rem;text-align:center;margin-top:1rem}
+.success-card i.big{font-size:44px;color:var(--sage);display:block;margin-bottom:14px}
+.success-card h3{font-size:19px;font-weight:500;color:var(--forest);margin-bottom:8px}
+.success-card p{font-size:13px;color:var(--mocha);line-height:1.7}
+.bolo-btn{display:inline-flex;align-items:center;gap:8px;margin-top:1.25rem;padding:12px 24px;background:var(--forest);color:var(--cream);border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;border:none;font-family:inherit;transition:background .2s;text-decoration:none}
+.bolo-btn:hover{background:var(--olive)}
+.gform-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:12px 24px;background:#fff;color:var(--forest);border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;border:1.5px solid var(--sand);font-family:inherit;transition:all .2s;text-decoration:none}
+.gform-btn:hover{background:var(--cream);border-color:var(--sage)}
+.nav{margin-top:auto;padding-top:1.5rem}
+.btn-p{width:100%;padding:13px;background:var(--forest);color:var(--cream);border:none;border-radius:12px;font-size:15px;font-weight:500;cursor:pointer;font-family:inherit;transition:background .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-p:hover{background:var(--olive)}
+.btn-p:disabled{opacity:.35;cursor:not-allowed}
+.btn-s{width:100%;padding:10px;background:transparent;color:var(--mocha);border:.5px solid var(--sand);border-radius:12px;font-size:13px;cursor:pointer;font-family:inherit;margin-top:8px;transition:all .2s}
+.btn-s:hover{background:var(--sand);color:var(--forest)}
+.legal-note{font-size:11px;color:var(--mocha);margin-top:10px;text-align:center;line-height:1.5;opacity:.65}
+@media(max-width:480px){.rights-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<!-- S0: BIENVENIDA -->
+<div class="scr on" id="s0">
+  <div class="hero-top">
+    <div class="photo-ring"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCADcANwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDYFO60zoacK887R1GKKWgAAoxSgUpoAbig5pcUYoAbQadimkUmMawyKhzUznC1WZhnrSGTI1OvNRi02ze5lBYDAVR1Zj0FVROqnqKz/EkwexiAIP7z+hqJFxMm81O91mcLcTYhJOIE4Qdevr+NVUiVdWtRtAUZOB25NOt8LKre5H6U5z/xNICo4xx+dRc0aNy5XcCo5OwmoohtcDPCjIz68VbaMMzMO0ZAP1qr92VznCgcY/CkOxful3WUjkj7hx781PoNuj3DxbT33H0wOP55pkwzYtgZOxU/8epdOkaLUztPVwMngfdNCYNFC7t0S/nB5+Zjn2ya6TwfrN0LxLGeV5oXG1NxyUOM8H0rD1F0fUHkVlxlidpz34rQ8JIDrNt7N/7KalsaWh3ki/Kf92mn7h/3xU8oG0/7tQ+n+/VpmVhJPuSgd5QKdKBvuT6ACmP91veWldv+Pk5HOKslkONpGfSnBSRkUkgKMMjnAp8akr95R9QatMmxxIFLikFLVEiin4po5pwoAAKKWigBKKWkoAQmmE0401ulAEcjYU1nSy4Y1flHymsybqaCkV5pyprOu5mmXaT05q1cdTWe/VvpWc9i47jE6AdgxqPkXcbHP3eD6VKBhfxqM/8AHwmcfd/WsTU1IryfO3zDg8cgU4mdmclvmPQYFV0GHVvxq4GMkhyAOv8AKlcdiZZJ5LZw00ny44z71EBiU7snnvzViIg2rYHVv5VER/pKAjqRn8+am5ViRlAZfcdMVv8Ag9CdYg+p/wDQTWLKAZeOBW94NGdXj9t38qTGdxL0NVXcBuh65q3L0NV2ZB9Qcn6VUWZNERkyAO5fd+FIXz5noxofBxwOppg9K1uZtDt2SCamTgUyOJiSCMY55qWPGwZoYzhBThTRThW5iOFOFIKdQACnEUgpcUANoxTsUuKAIiKQrxUpWmlTSYytKuFNZ06cmtd0ypqjNASTSuMxLgVnuD849q2rq2bBOKzY7N55mj3BeM89Tj0qJbGkNypjCHOOvFNGDMrZyAp5qS5j8lmGBkHrVC4mk6BsY44rJWZq0zYUrkEk49cUjaxY284R7m3Vscq8gDflWZaPmZSxJxk8msDxDpN1c+IoPLiJF0EVD2yMAj2xVU6ak7Nkzm0rno1qWeMokbv3+UZ/lTRGxnI2tuTBYY5H1rUm8gJb7kQ4AHuMDHXtUWl2wTWtUKz+Xi2RsuN4bgnBOcjp1rJamj0IJDlyxz6A47V0Pg1f+Jop/wBlj+lczfzzJdXchGCWx8hyF4966L4dvdXl1LcPAfs8asom24DE9h6n6USTsFzuZehqq6jP1qzK3WqzNxREhiKu5ox6tipPKRbeVsciUKDUSuEdW67TnFBuSUaPAwzb8961Rmy7IAs9wPRAKqeYFwM4pBK8p3uxLN1oYdPpQwRxApwpgpwroMR60+mLTqAFBpwpFpcUAOFFIKcKTGIRSEU/FIRSAYRxULLk9KnxTStJsorPED2qq9hE5yU59RxWiUzSbAO1QykjLfQobgktuye9Vn8FQzZZbl0PuAa6FamjFZvyNU2cqngOcSK638eAMYaM/wCNXD4curGS03XFu5efy1KgjBKnr7VbldBql35pOFEYUe23P9aq3uq2FswRpNpI4Ug5rJ1Hc0UdDTHhW6cJm9tgB3VGbP610ehfDaKdri7m1ecNNEFdYoVAwF9WzWd4edX02Mp93e2K9E0Af6I3+4f5VrSV2ZVpNI5CPwdolnIXa1a6fOd1y5fn1x939K0lkVU2IqqijAVRgAfSi7c7zVeMkhvpUDJZHzn8KiIJz7049/rSAnjA5qkSxqrl1HPNN24bPuRUgU7l5x3FCICqE9S1US0IuAMAcYpWB447VI2B5mOgprvt2j/ZouM4UU4U0U4V0mA8U4UwU8UAOFOpop1ABS0UopDFFOoxSgVLGM20BeaftpQOaRSIitNK8dKn2Zqne6lZ6eu65nSIZ+85wBx3NSykTKpqeFawrLxv4cvJzAupwq+cAv8AKrH2J4rpI0GARgjqD61nJNbmkbMwbsn+0LvvucIPwUCuT1Jc3DHaxyxPpxk12L4NxcMe87/zxVGbwvPfW1vdxTQrv2JtcHPLdcj61zp+9Y3t7pb0LxTpun6fHBcPLvB5CRk9h3/CvVfBmqWusaS91aM5iAdPnXacgc8V4prnhmbQoI5pZ4plkfZ8ikEHGe9em/B2TPhm+TP3JZP1TNdNLc5q2qJ7v7xqKLGG/Cprtec/T+VQRnGR61Ax7H5j/vClXqvvmjIPPq1KuPl78GgBo5KD2NLGPkjH+1QDtKZwOKWPkRjPQ1QhW4WU+9NmwCoIOdopWYEOPU5ps/LLn+6KAOHFLUecDrTg+TjFdRzkgp4qMH1p6nigB47U+mCnCgBQKcBTR1p4qWMUU4UgpwFJjQlPVaFGTVHxHrCeHtBvNTYAtBGSin+Jzwo/MilvoUu5wnxJ+IMtjNJouky+XMnFzcL1j/2FPr6ntXlMks9xuZ5JXDHncxOfrU9nHLrGoN5rli7F5HPVmJyT+ddpa+H4Gh2KgxiunmjTVjOMJVdTgE4foRXoPgPx/d6BJHaXbPc6aTgoTlof9pPb1Xp6YrP1DwcwQyRZB9cVjxW0lpN5cqkEU241FYnllTZ7gsyXEDTwuJI5i0qOOhBJOa3tPX/Q9Oj9w5/4Cuf54ryvwHrpiMukTvmN1Z4CT91scj8a9Y0wFo4SQB5cW36En/Ba8mVNwqWZ6Cmp07ooeOovM0VG/uTofzBFbXwXmzpmtxH+HD/mhH9KzfGKb/D1xj+Fkb/x4VJ8GJ9smuxZ62qv+RI/rW9Pcyn8LOluhwD7D+VQxoCGPoRVi6B2j6D+VQxKSjfUVncYko6/71Mj5ZvrUrxljjP8RqOJOWyfWmhMeUL7AP7uaIuGQ9jTlVgVII+53pI4/mjyeMcVQhplQB02ncTnPtTZ5NzggY4FKYgVL55zimzxoZOvQAUxHCcd6kBHaoutOBIFdRzkoNOBqNSO1PBpDJR0p4qNOlSgUDFApwpAKXGKkY4U4U1c08VIx8fWvM/jjrBgsdP0pGwZXadx6heF/Un8q9NXA5NeD/Ge9Nz4xMP8NtbxoB7nLH+daUVeRNR2iZPh8pZWLXZjeRiQAFUnqcDkCuistd1NPmjtomVeqGJ81i6HAw0qKVGcYOW2k8r3GP1/Ct620nTobSS+S4ti5ByWfB/nTk4t6mtOMklynXafrdrf6JNeBIA0IO/zGwqn3Ncg1u+uzufNTf8Awqkaxj8NxBP5UvhnQI/EC6nqkaO91bPHNDGDgTqhG5cHjJGcH1ArWsItKguWWFo2lcj5miPmfQjrn8KiPLFtI1kp1Ero5l7K+0ef7RKixvayrwXXc2fQZyRx1FfQOmNHLZQzxHKTqJR9CMivEvilZGy1PS7/AMt4vtCsqxuMMFQKMkdiSScfSvWPAF0Lzwfpcm7O2Ly8/wC6SP5YqK9pJTRFNOLcGaPiOPzPD98PSLd+RBrO+EMvla1qUf8Az0sH/Rh/jW1qsfmaPep6wP8A+gmuW+F9x5fikL/z1tZl/QH+lYJ2Laumei3BOxfoP5VHBkhvqKsTJlF+lV0jIzzUsVxzIS338d6RYQvVj6U0x8jrTPLqkmJsnwo79sdaTKKOo4GBzUBQYpNoFVyiuT7oduCV65pxe3z1Q/hVXaPajaPWnyi5jg6XNMzRu4rqOckVsnPSpA1QBqer0AWUOamWqkcoHeluNQjs7Zpm528YHcmpZSLkr+TC8hGQoziqJ1pRYpd+QxDNt27qzRrtxPaXTuqFBlcAdKj+0b7XT7dFA8w7vm6GspTsdVOj3OmE8YjR3ZYw/TccVIOawr2dbmeC22keVy+OcVswzRsqgOOmKSlcmdOyuTgV8+/Fdf8AirbqU5DPI4/AbQP0r6DXnkGvn/4vgjxbOuOBz+YU10UH7xhWXuljwuyLp/lhg209jnGRWtq8trHbJaMkEbvgszABm9BmvO/DWrnS7/DAmGb5XA7ehr0LUDb6xaW8qlXkQbSR146EVFWPLPU6qFRSp2RteBLprS6cpKuCMFYoyxxj0xWzrc1gurI1lLMupRsnmRGJl3BumeMDPaqPhK+1a3iEUEv3m+95a56Y9K6nWls9L0/+09TnEUcUouJ5pOWdgOPqegArlm7SO2K93U8/+NEge40OIn94qTPjuFyo/mDXefChf+KLtBk8Syjn/erw/wAQeJJvFuvXGqSKY4jiKCIn/VxjoPqckn3Ne9/DeBY/BumsoI3xlm+uTzW9SLhSjFnnKaqVZSR0syb7WZMfejYfoa8/+H8nl+LLD33p/wCOmvQXuIYVPmyxoDx8zCvPtAtpdK163v5dohgmLEBssy8jgVzdNDVHrcvQD61EBxXOXPjtPu29l+Mj/wBBWZN4y1KXIjMMX+7Hk/rmqUWyDtG4qJiQOa4m28RaubuN3u3dQ2SjAbWHp0rvBGsqK6jhgGH4037u4tyoZAOKZvBqxJaOeQMj2NQG3cZwppqSJaG7h60FxSG3kGPlb8qb5L/3W/KquKxwZegvUG+gvxXUYk3mYpjz4GahL96q3E56A0MCwbwk8HAqrqNwz24UngtmokfHWorxyyCoZaEsGc3htiV8u5XHPY+orp7fRobOKMgbjGh2lucH2riZpzA8Ew6pIOa9CguFmsA5GWC7q466aZ6eGd4eZTtkh2TsCPtIGSccn2qtYyzXU7BQVgjXc0nbPpUumWL3F3uydzMW4rG+KHjOPwhYR6XppiOoTnc+Rny07kj1PalTUm+VdQquKXPLodFHeBF3M+1fUnFeHfE29XUPFt20UqSIgRQyHIztGefrWTqvim91MHzzuz3d2c/qcfkKz7UiU54GfSvSpUXB3Z5FSrzKxUi+WaM+9d3poeIIVYgHmuLSEtKqjs+P1r0fTrAzW0e0fMoHFGIeiuXhVqzp9Aa/G1oSg77jXM/FvWLq7FpaTXBkVGzt6Ln1xXaaPG1tbYIwcV5l8SJTJqUfsDXJh0nUudeJk/Z2MC0G2GMDu2a988Lma28N2ELO64iyASehJI/nXg1kAUt8+tbWm+M9a0rEcF47RhsCOX51+mD0/CuyrTc1ocFKajue0TMc5zVZ5Md64nQ/iSJ28nVl5LfLPGuAPYr6e4rr96Soskbq6OAVYHIIrmdNx0Z0KalsOElSIwzVQnBqaJsgHNILmlZoGkU16JZMTY2564jFee2A+da9C0znTbcn+5/WsKm5rHYJZyoxt/I1Xa6OeQf51amQGqbxjJxSSBsX7UMfdIPsakF0Mf6wj6rVfy+aTyzVcpNzzQvTS1RlqN1dpzCu+0daou5Z6mnfC9aqA80mNE27AqvdP8gqUtVa6b5KhlIq3DbocDltwx9c13Wks1zpRKAZKYwK4W3/AHt1DHjOTmvRtGtDaWcSgcAVz1rHbQbS0Oa8a+Kz4CtraaALNdXKlYo246dWPsMj614XqWo3er3s19eTNNcTMWd27n0+ntXU/FrWm1TxrdRq26GwAtYx2yOW/wDHifyrjgRkgd+RXfhqSjFPqzgxNVzm10RBIDjNS2bEE05kytNtRtlI9RXSzmNjw9bxahqZsZMgyum1h1B3DP6Zr2rS/D3kEnALAfN6H3/GvIvh1bfavFtr/vsfyFe+bCix4JQ7gN4Gdo75Hcf/AFq83Fv3rHo4RLlbMqSDy2IA/CvJfiQix38S7ssQSfavadQEcKttOevzHvXhHjec3etsxOfT6UsLrK5WL+Ao2fyxxA+tRMcO5zwrGnwnbDH9aiuBtL+5zXoI81klu23vivQ/AmrNJDJp8jZ2jzI89h3H9fzrziA7jXS+GbkWmqW75wpbafoeKmpG8Sqbsz0h3qW3kzwapO9S2r/MK47HUdDpxywr0PTONOtx/s153pp+YV6JYcWFuP8AYFc1Tc1Ww6U1UducValqk55oiJhu5oD8UwnBoqyTysk0bqYzU3dXWc5HcP2zUIPFErZamg4qSkPJwKrXJ/dmpiao3822PYOrfyqWXFXZLosfnXwbqAQBXp5mW00syt/yzQt+Qrz/AMNWuNj88mu31dS2npAv8ZUH6da5aj1O+lojzbUvhNFrglvNPvWgvJWMjx3HzRuxOT83VefrXl/iDQ9S8NaibLU7V7eYfMAeVceqkcEfSvpywtjEgB9K8v8Aj5LE1rpaHBmWZyp77dvP9K6cNiJOSg9UcuJw8VHnW55MkuRg1Ioxtb+9mqitgZq6/wC7VVI+6qj8TXoM841PBmup4b1i31KSJ5o45RvRDhipBzjPevoLRvEWi+I7cTaXqEMxxkwk7ZV9ih5r5oSPEZHvmnBSCCOCOhHUVz1sOqmt9Tpo4l0tLXR9AeJrp4YnjGQxGK8U1wiTUZGBBOcDB/Cs2S6uZMK91cMPRpWI/nUlqm5VY93FKlR9nrcK2I9ppYsBcKo7DP8ASmyW0t5dJbQjLyNgZPA96n2/u8+hyfz/APrVJpb7ddi57NWrdk2YxV2kd94S+GWlyqkmozTXTnqiN5afpyfzr0WL4e+Fo7R/K0aBHCErIGbcrAcEHPrWD4WnO1eecV39od8QHqMV5NWtO+57VKhT5dEeVb8gZ61PaH58VVOVdl9CR+tWrMZeux7HnnSaXyy16Na8WkI/2F/lXnOlDDLXots2bWE/7A/lXJU3No7CSnmqj9cVbkqrJSiJkff1owPT9aTnJpwqyTyEmjPFNJprNwa6zmIm5c0lMLc0bvekUhWasi6k8y5PoPlFaoVpN23sCSewrIgBefPrUSZtSWtzttAiAiiIFdb5QnkQMOFHSua8PoPKj9q6uNlD+4WuSod1MJ3S3iJJCgDrXz98VrttZvI9QRi0EbGFRngA8g/jg/pXpvj7xH5MR063f97IuZCP4V/xNec6pZx3eiXMLsqAR7wx6KV5H8q6MNHlakzkxU+ZcqPPYEDyKD93qfpVhn8+cHpvbOPaqyt8hx/FwfpUyHEinsATXps80vrjyEP94Hn3zUbDBNORgbAeqP8Aof8A9VQNLwOeaSGxzVZtv9VCPV2P5VQabjtVy3bakfsCaGJFvzMQZ9T/AFNJozebrUR9ATVSebbbxr0OKs+GPm1TceyH+lRPSLNIfGke2+Fo/wB2h9q9B08/Kox6VwfhYgwJ9K7uxGFXPHSvDqvU9+ktDyWdsXcw9JW/9CNX7DBYZrFnm23U248+Y2fzNXNMuftT9T5QOOP4v/rV6L2PJ6nZ6cy4BBGa76yUrZQKeuwV51Y3aQgL5UZX0xXeaNqceoW4UEeagwR6j1rlqJ7mqehdkqq4q261XcVKBkBFAxSkUuM1oiTxktTXb5aaWqOR/lrqOcaWpUG/nOAO9NSMv8xB2+3emzSt90DaB2oKRNNOFhaOMYXB/His3TIfNuA3pirtvEZQcjNFiE0gyNNG0ik/Kw7D3qJp9DanJJ2Z1+jxGIqAeD2q74h1238O6a9xKwaV/ljjB5dscD6etcbJ4saP/j0XBxyzjp+FYviC9k1KzW6llaR4nVsnsDwf51iqTb1NpVlFWiUp7i5vJZLm4DtJKSzMVPJNZPim88nRXjU4aZ1j/Dqf5VatNSlgkDb3zk96oeOdWbUrK2txyyOZTx2xj/GuuC95HFJ6M4sEg1YU5249Krg1ODhUNdbOYtRODbzITztyPwNUzIamibDnnqpH6VBwKEA5ST1q2smFX2H9KqjAHBp6vkEUMEySVy5C+lb3he3le68mCF5ZXAwFGTwab4V8Haj4mnDQx+VbA/NO44/4D6mvcvCvgyx0G2EVtF8x5eRuWc+5rkxGIjBcvU7MNh5TfN0GeFtJu7WGPzwAcdAeldxAmxAT25qK2tAi9MUzWrr+z9IvLnIHkQSP+SmvHbcmexH3UeDaheNNdSrGeZJGx+JNa+mSC3ZEH3V4rnLAmS53N/AufxP+TWxHLgivWaPGT6nd2JSZBWxYSS2kyyQsVZTkVx2i35UgMa7GzYSoGzms2uhVztrO8S/txIBtccMvof8ACnOMViaXMYHDL6YI9RW42HXcOQa55R5TRO5ARwab09aew4pjdaAPD2bHemxFWmVHPBNNc8Uyz+a9OedvSuw5jrbC1gePBxmtBfDdvdocAZ/lWRp7lsAgV1OlHn8cUDMX/hGjaygAZU1jeKLDyIhgcCvSrhFaIEjnFcb4tjUwNx0FVEhvU8waTY5FUI7wmKe2Y8MCKt3vyyNj1rn7qRkuHKnHNOxVyyJCRufAwMnNYdzIZ52Yn5T0+lad8c2Zfo3C5FYfmMCT1OatITYyS1D8qcH+dRyROioMdPT61YjkZ2A4GfQVdktIwIwdx3dcmrUmiXBPYxdxBzSAk9xXTnTLSJVPkhyf7xzXp3w+8I6LNYW99PYQzzP8371Ayrz2GMVFTEqCvY0p4WU3a55HonhLXPELAadp08yH/lqRtjH/AAI8V6h4W+CSQFJ9blFy458iPIjH1PVv0Fey2dlAsKbYwABwAMAVY8lE6DFefUxk56LQ76WDhDWWphWGgxWsSxxxJGiAABRgAewrVijjtlwBk1aMKlc85qndEopxXIdfkR3OrQ2iFpXVFHUk15r43+JFtqOn3Ol6cHkWYeXJORhdueQPXpjNUfiPrV7JcvYeZst12kqvG/Pr6j2rgpGO2u2hQVlKRw4jEO7ijQ00/K7f3m/lWgj8isrTifs6/U/zrRXqK6mciNeylKlSDXXaVqoRAp5PuelcVascZrU0hma4wScYzU21Kb0PQrPUpGIw6Y9MV0mn6gsoEbkAnoexribBjuA4xj0rbs3Zhj27VM4pkKTR07gdKiOBSwuZbaJ26soJpGGDXNY3P//Z" alt="Angie Céspedes"></div>
+    <div class="hero-name">Angie Céspedes</div>
+    <div class="hero-role">Psicóloga Clínica · Esp. Trastornos Emocionales · Maestría en curso · 6 años de experiencia</div>
+    <span class="psiac-tag">Consultorio PSIAC · Bogotá</span>
+  </div>
+  <div class="letter">
+    <div class="letter-saludo">Hola, me alegra que estés aquí.</div>
+    <div class="letter-body">
+<p>Antes de que nos encontremos, quiero contarte cómo trabajo y qué puedes esperar de este espacio.</p>
+<p>Soy psicóloga clínica con 6 años de experiencia, especialista en evaluación y tratamiento de trastornos emocionales y actualmente culminando mi maestría. A lo largo de este camino he aprendido que cada persona llega con una historia única, y que mi rol es acompañarte a encontrar tus propios recursos para transitar las dificultades que te trajeron aquí.</p>
+<p>Trabajo desde un enfoque integrador que combina TCC, ACT, DBT y mindfulness. No hay una ruta fija — construimos el proceso juntos, a tu ritmo.</p>
+<p>Lo que leerás no es un trámite. Es una conversación que quiero que tengas conmigo antes de nuestra primera sesión. Tómate el tiempo que necesites.</p>
+</div>
+    <div class="letter-firma">Con cariño, Angie</div>
+  </div>
+  <div class="badge-row">
+    <span class="badge"><i class="ti ti-clock"></i> 8 a 10 minutos</span>
+    <span class="badge"><i class="ti ti-device-mobile"></i> Sin descargas</span>
+    <span class="badge"><i class="ti ti-lock"></i> Privado y seguro</span>
+  </div>
+  <div class="nav">
+    <button class="btn-p" onclick="go(1)">Continuar <i class="ti ti-arrow-right"></i></button>
+  </div>
+</div>
+
+<!-- S1: DERECHOS Y DEBERES -->
+<div class="scr" id="s1">
+  <div class="prog-wrap">
+    <div class="prog-track"><div class="prog-fill" style="width:20%"></div></div>
+    <div class="prog-meta"><span>Derechos y deberes</span><span>1 de 4</span></div>
+  </div>
+  <div class="eyebrow">Tus derechos y deberes</div>
+  <div class="sec-title">Este espacio es tuyo y tiene reglas</div>
+  <div class="sec-sub">Lo que puedes exigirnos y lo que te pedimos para que el proceso funcione de verdad.</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-star"></i> Tus derechos</div>
+    <div class="rights-grid">
+      <div class="right-card"><i class="ti ti-lock"></i><strong>Confidencialidad</strong><span>Lo que compartes aquí, se queda aquí.</span></div>
+      <div class="right-card"><i class="ti ti-heart"></i><strong>Trato digno</strong><span>Sin juicios. Con respeto y calidez, siempre.</span></div>
+      <div class="right-card"><i class="ti ti-hand-stop"></i><strong>Proceso voluntario</strong><span>Puedes pausar o finalizar en cualquier momento.</span></div>
+      <div class="right-card"><i class="ti ti-info-circle"></i><strong>Información clara</strong><span>Siempre sabrás qué hacemos y por qué.</span></div>
+      <div class="right-card"><i class="ti ti-message-circle"></i><strong>Expresar inconformidades</strong><span>Si algo no te gusta, puedes decirlo.</span></div>
+      <div class="right-card"><i class="ti ti-stethoscope"></i><strong>Atención de calidad</strong><span>Acompañamiento profesional, ético y basado en evidencia.</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-list-check"></i> Lo que te pedimos</div>
+    <div class="duty"><div class="duty-dot"><i class="ti ti-calendar"></i></div><span>Avisar con mínimo 24 horas si necesitas cancelar o reprogramar, y confirmar tu asistencia. Hay pacientes en lista de espera que pueden ocupar ese espacio.</span></div>
+    <div class="duty"><div class="duty-dot"><i class="ti ti-message-2"></i></div><span>Venir con honestidad. La terapia funciona cuando puedes ser tú.</span></div>
+    <div class="duty"><div class="duty-dot"><i class="ti ti-stethoscope"></i></div><span>Seguir las recomendaciones dadas por tu terapeuta en pro del cuidado de tu salud.</span></div>
+    <div class="duty"><div class="duty-dot"><i class="ti ti-user-check"></i></div><span>Cumplir con los compromisos estipulados en el proceso terapéutico.</span></div>
+    <div class="duty"><div class="duty-dot"><i class="ti ti-credit-card"></i></div><span>Pagar las sesiones en los tiempos acordados.</span></div>
+    <div class="duty"><div class="duty-dot"><i class="ti ti-device-mobile-off"></i></div><span>Dejar el celular en silencio. Este es tu tiempo.</span></div>
+    <div class="duty"><div class="duty-dot"><i class="ti ti-clipboard-heart"></i></div><span>Participar activamente en las fases de evaluación, tratamiento y seguimiento.</span></div>
+  </div>
+  <div class="nav">
+    <button class="btn-p" onclick="go(2)">Continuar <i class="ti ti-arrow-right"></i></button>
+    <button class="btn-s" onclick="go(0)"><i class="ti ti-arrow-left"></i> Volver</button>
+  </div>
+</div>
+
+<!-- S2: POLÍTICAS -->
+<div class="scr" id="s2">
+  <div class="prog-wrap">
+    <div class="prog-track"><div class="prog-fill" style="width:40%"></div></div>
+    <div class="prog-meta"><span>Políticas del servicio</span><span>2 de 4</span></div>
+  </div>
+  <div class="eyebrow">Cómo trabajamos</div>
+  <div class="sec-title">Sin letra pequeña</div>
+  <div class="sec-sub">Te contamos todo claro para que no haya sorpresas.</div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-calendar-check"></i> Reserva de espacio</div>
+    <div class="pol"><div class="pol-icon"><i class="ti ti-percentage"></i></div><div><strong>Cómo se aparta tu espacio</strong><span>Tu espacio se reserva con el pago del 30% o la totalidad de la sesión al momento de agendar.</span></div></div>
+    <div class="pol"><div class="pol-icon"><i class="ti ti-wallet"></i></div><div><strong>Medios de pago</strong><span>Nequi, Daviplata, transferencia bancaria, efectivo o tarjeta. Te compartimos los datos al confirmar.</span></div></div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-calendar-x"></i> Cancelaciones</div>
+    <div class="pol"><div class="pol-icon" style="background:#f0f7ec;color:var(--olive)"><i class="ti ti-check"></i></div><div><strong>Aviso con más de 24 horas</strong><span>Sin costo. Reagendamos cuando puedas.</span></div></div>
+    <div class="pol"><div class="pol-icon" style="background:#fff8f0;color:var(--mocha)"><i class="ti ti-alert-triangle"></i></div><div><strong>Aviso con menos de 24 horas</strong><span>Se cobra el 30% del valor de la sesión.</span></div></div>
+    <div class="pol"><div class="pol-icon" style="background:#f0f7ec;color:var(--olive)"><i class="ti ti-heart-handshake"></i></div><div><strong>Calamidad doméstica</strong><span>En caso de calamidad justificada, no se realizará ningún cobro.</span></div></div>
+    <div class="pol"><div class="pol-icon" style="background:#fdf0f0;color:#a0522d"><i class="ti ti-x"></i></div><div><strong>Sin confirmación de asistencia</strong><span>La sesión se dará por cancelada.</span></div></div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-clock"></i> Puntualidad y espera</div>
+    <div class="card-body"><p>Las sesiones inician en el horario acordado. Por favor espera en la sala hasta ser llamado/a. No toques la puerta del consultorio mientras hay sesión en curso.</p><p>En ocasiones la terapeuta puede tardar unos minutos por consultas difíciles de concluir. Agradecemos tu comprensión.</p></div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-clipboard-list"></i> Fases del proceso</div>
+    <div class="card-body"><p>El proceso comprende tres fases: evaluación inicial, tratamiento y seguimiento. La duración de las sesiones es de aproximadamente 50 a 60 minutos.</p></div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-video"></i> Sesiones virtuales</div>
+    <div class="card-body"><p>Conéctate desde un lugar privado y silencioso. No está permitido grabar las sesiones sin autorización previa.</p></div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-shield-exclamation"></i> Riesgo vital</div>
+    <div class="card-body"><p>Si se identifica riesgo para la vida del paciente o de otra persona, la terapeuta está en la obligación ética y legal de informar a las entidades competentes.</p></div>
+    <div class="warn-box"><strong>Línea 106</strong> — Salud Mental Colombia · 24 horas · Gratuita</div>
+  </div>
+  <div class="nav">
+    <button class="btn-p" onclick="go(3)">Continuar <i class="ti ti-arrow-right"></i></button>
+    <button class="btn-s" onclick="go(1)"><i class="ti ti-arrow-left"></i> Volver</button>
+  </div>
+</div>
+
+<!-- S3: CONSENTIMIENTO -->
+<div class="scr" id="s3">
+  <div class="prog-wrap">
+    <div class="prog-track"><div class="prog-fill" style="width:60%"></div></div>
+    <div class="prog-meta"><span>Consentimiento informado</span><span>3 de 4</span></div>
+  </div>
+  <div class="eyebrow">Consentimiento informado</div>
+  <div class="sec-title">Cuál es tu proceso</div>
+  <div class="sec-sub">Selecciona el tipo de acompañamiento que vas a iniciar.</div>
+  <div class="ethics-box">
+    <div class="ethics-title"><i class="ti ti-award"></i> Principios éticos que guían nuestro trabajo</div>
+    <div class="ethics-pills">
+      <span class="epill">Beneficencia</span><span class="epill">No maleficencia</span><span class="epill">Autonomía</span>
+      <span class="epill">Justicia</span><span class="epill">Responsabilidad</span><span class="epill">Integridad profesional</span>
+    </div>
+  </div>
+  <div class="tipo-grid">
+    <button class="tipo-btn" onclick="selTipo(0)" id="t0"><i class="ti ti-user ti1"></i><strong>Individual adulto</strong><span>1 persona</span></button>
+    <button class="tipo-btn" onclick="selTipo(1)" id="t1"><i class="ti ti-users ti2"></i><strong>Terapia de pareja</strong><span>Ambos firman por separado</span></button>
+    <button class="tipo-btn" onclick="selTipo(2)" id="t2"><i class="ti ti-home ti3"></i><strong>Terapia familiar</strong><span>Todos los adultos firman</span></button>
+    <button class="tipo-btn" onclick="selTipo(3)" id="t3"><i class="ti ti-baby-carriage ti4"></i><strong>Menor de edad</strong><span>Padres o acudientes firman</span></button>
+  </div>
+  <div id="consent-area" style="display:none">
+    <div class="consent-box" id="consent-box"></div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-lock"></i> Confidencialidad y datos</div>
+      <div class="card-body"><p>Todo lo que compartas es confidencial. Solo se rompe ante riesgo vital o mandato judicial (Ley 1090 de 2006, Art. 2).</p><p>Tus datos se tratan conforme a la Ley 1581 de 2012, únicamente con fines clínicos y administrativos.</p></div>
+    </div>
+    <div id="multi-nota" style="display:none"><div class="info-box"><strong>Importante:</strong> En terapia de pareja y familiar, cada adulto participante debe firmar su propio consentimiento de forma individual.</div></div>
+  </div>
+  <div class="nav">
+    <button class="btn-p" id="btn-consent" onclick="go(4)" disabled>Continuar <i class="ti ti-arrow-right"></i></button>
+    <button class="btn-s" onclick="go(2)"><i class="ti ti-arrow-left"></i> Volver</button>
+  </div>
+</div>
+
+<!-- S4: ACEPTACIÓN Y FIRMA -->
+<div class="scr" id="s4">
+  <div class="prog-wrap">
+    <div class="prog-track"><div class="prog-fill" style="width:100%"></div></div>
+    <div class="prog-meta"><span>Tu aceptación</span><span>4 de 4</span></div>
+  </div>
+  <div class="eyebrow">Último paso</div>
+  <div class="sec-title">Confirma y firma</div>
+  <div class="sec-sub">Leíste todo. Marca las casillas, confirma tu aceptación y firma el documento en BoloSign.</div>
+  <div class="card">
+    <div class="chk-row"><input type="checkbox" id="c1" onchange="chkFirma()"><label for="c1">He leído y acepto el <strong>consentimiento informado</strong> de forma libre y voluntaria, incluyendo la naturaleza del proceso y los principios éticos.</label></div>
+    <div class="chk-row"><input type="checkbox" id="c2" onchange="chkFirma()"><label for="c2">Conozco mis <strong>derechos y deberes</strong> como paciente y me comprometo a cumplirlos.</label></div>
+    <div class="chk-row"><input type="checkbox" id="c3" onchange="chkFirma()"><label for="c3">Acepto las <strong>políticas del servicio</strong>, incluyendo reserva de espacio, cancelaciones, puntualidad y riesgo vital.</label></div>
+    <div class="chk-row"><input type="checkbox" id="c4" onchange="chkFirma()"><label for="c4">Autorizo el <strong>tratamiento de mis datos personales</strong> conforme a la Ley 1581 de 2012.</label></div>
+    <button class="btn-p" id="signbtn" onclick="firmar('Angie Céspedes')" disabled style="margin-top:8px">
+      <i class="ti ti-signature"></i> Confirmar mi aceptación
+    </button>
+    <p class="legal-note">Al confirmar, accederás a BoloSign para firmar el documento oficial y al formulario de datos generales para Miriam.</p>
+  </div>
+  <div class="success-card" id="success">
+    <i class="ti ti-leaf big"></i>
+    <h3>Bienvenido/a, <span id="sname"></span></h3>
+    <p id="smsg"></p>
+    <a class="bolo-btn" id="bolo-link" target="_blank"><i class="ti ti-writing"></i> Firmar en BoloSign</a>
+    <a class="gform-btn" id="gform-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdlA5pzmcPBvSqRmawNRnTNFaeFUE7Do_H6QHxaO3H5KWN73w/viewform" target="_blank"><i class="ti ti-forms"></i> Completar datos generales</a>
+    <p style="font-size:11px;color:var(--mocha);opacity:.65;margin-top:12px">Completa los dos pasos para finalizar tu registro.</p>
+  </div>
+  <div class="nav" style="padding-top:.75rem">
+    <button class="btn-s" onclick="go(3)"><i class="ti ti-arrow-left"></i> Revisar consentimiento</button>
+  </div>
+</div>
+</div>
+<script>
+
+var BOLO_LINKS=[
+  'https://fill.boloforms.com/signature/bd866ba1-512e-4095-afbf-dcffe5fbbe30?p=view',
+  'https://fill.boloforms.com/signature/135c52ae-5ed7-4b08-8fcc-83ae976baaec?p=view',
+  'https://fill.boloforms.com/signature/7d00c044-92db-4552-8381-f48002e56e79?p=view',
+  'https://fill.boloforms.com/signature/fb99f51c-5555-4169-8900-4cb9ecaaa9e3?p=view'
+];
+var GFORM='https://docs.google.com/forms/d/e/1FAIpQLSdlA5pzmcPBvSqRmawNRnTNFaeFUE7Do_H6QHxaO3H5KWN73w/viewform';
+
+
+var consentData=[
+  {label:"Proceso individual adulto",items:[
+    {icon:"ti-user-heart",text:"El proceso psicológico individual tiene como objetivo favorecer el bienestar emocional, la autocomprensión y el desarrollo de estrategias de afrontamiento funcionales frente a las dificultades personales."},
+    {icon:"ti-clock",text:"La duración de cada sesión es de aproximadamente 50 a 60 minutos, con una frecuencia semanal o quincenal según lo que definamos juntos."},
+    {icon:"ti-clipboard-list",text:"El proceso comprende tres fases: evaluación inicial, tratamiento y seguimiento. Cada fase tiene objetivos específicos que construiremos de forma colaborativa."},
+    {icon:"ti-chart-line",text:"No se garantizan resultados específicos. El cambio depende de múltiples factores, incluyendo tu participación activa y el compromiso con el proceso."},
+    {icon:"ti-file-description",text:"Con tu autorización, el material clínico puede usarse de forma anonimizada con fines formativos o de supervisión profesional."}
+  ]},
+  {label:"Terapia de pareja",items:[
+    {icon:"ti-users",text:"El proceso de pareja busca favorecer la comunicación, la comprensión mutua y el desarrollo de estrategias funcionales para el vínculo. Cada miembro firma su propio consentimiento de forma individual."},
+    {icon:"ti-clock",text:"Las sesiones de pareja tienen una duración de 60 a 90 minutos, con frecuencia semanal o quincenal."},
+    {icon:"ti-scale",text:"La terapeuta mantiene neutralidad y no toma partido. El objetivo es el bienestar del vínculo y de cada persona, no necesariamente preservar la relación."},
+    {icon:"ti-lock",text:"Lo dicho en sesiones individuales dentro del proceso de pareja se mantiene reservado salvo acuerdo explícito entre las partes."},
+    {icon:"ti-alert-triangle",text:"Si se detecta violencia de pareja en sesión, la terapeuta actuará conforme a los protocolos éticos y legales vigentes en Colombia."}
+  ]},
+  {label:"Terapia familiar",items:[
+    {icon:"ti-home",text:"El proceso familiar busca favorecer la dinámica del sistema, la comunicación entre sus miembros y el bienestar colectivo. Todos los adultos participantes deben firmar su propio consentimiento de forma individual."},
+    {icon:"ti-eye-off",text:"Confidencialidad grupal: lo dicho en sesión no sale del espacio terapéutico ni se usa para señalar a ningún miembro."},
+    {icon:"ti-baby-carriage",text:"La participación de menores se maneja con especial cuidado, respetando su edad, madurez y autonomía progresiva (Resolución 309 de 2025, Minsalud)."},
+    {icon:"ti-door-exit",text:"Si un miembro decide no continuar, se abordará en sesión el impacto en el sistema familiar."},
+    {icon:"ti-shield-exclamation",text:"Ante indicios de violencia intrafamiliar o abuso, la terapeuta activará los protocolos de protección correspondientes."}
+  ]},
+  {label:"Proceso con menor de edad",items:[
+    {icon:"ti-users",text:"El padre, madre o acudiente legal firma el consentimiento. El menor expresa su asentimiento según su edad y madurez, conforme a la Resolución 309 de 2025 del Minsalud."},
+    {icon:"ti-lock",text:"El menor tiene derecho a confidencialidad. No se comparte el contenido de las sesiones salvo riesgo vital o autorización expresa del menor."},
+    {icon:"ti-chart-arrows-vertical",text:"A mayor edad del menor, mayor peso tiene su voz en el proceso — autonomía progresiva."},
+    {icon:"ti-shield-exclamation",text:"Ante cualquier indicio de maltrato o vulneración de derechos del menor, se activarán de inmediato los protocolos de protección."},
+    {icon:"ti-phone",text:"Se requiere un contacto de emergencia del menor diferente al acudiente firmante."}
+  ]}
+];
+
+var cur=0,tipoSel=-1;
+function go(n){document.getElementById('s'+cur).classList.remove('on');document.getElementById('s'+n).classList.add('on');cur=n;window.scrollTo({top:0,behavior:'smooth'})}
+function selTipo(n){
+  tipoSel=n;
+  for(var i=0;i<4;i++)document.getElementById('t'+i).classList.remove('sel');
+  document.getElementById('t'+n).classList.add('sel');
+  var d=consentData[n];
+  var h='<div class="cs-title">'+d.label+' — Información específica</div>';
+  d.items.forEach(function(it){h+='<div class="cs-item"><i class="ti '+it.icon+'"></i><span>'+it.text+'</span></div>'});
+  document.getElementById('consent-box').innerHTML=h;
+  document.getElementById('consent-area').style.display='block';
+  var nota=document.getElementById('multi-nota');
+  if(nota) nota.style.display=(n===1||n===2)?'block':'none';
+  document.getElementById('btn-consent').disabled=false;
+}
+function chkFirma(){
+  var ok=document.getElementById('c1').checked&&document.getElementById('c2').checked&&document.getElementById('c3').checked&&document.getElementById('c4').checked;
+  document.getElementById('signbtn').disabled=!ok;
+}
+function firmar(nombre){
+  var now=new Date();
+  var fecha=now.toLocaleDateString('es-CO',{year:'numeric',month:'long',day:'numeric'});
+  var hora=now.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'});
+  var tipos=['terapia individual','terapia de pareja','terapia familiar','proceso con menor de edad'];
+  document.getElementById('sname').textContent=nombre.split(' ')[0];
+  document.getElementById('smsg').textContent='Tu aceptación para '+tipos[tipoSel]+' quedó registrada el '+fecha+' a las '+hora+'. Ahora completa tus datos generales y luego firma el documento en BoloSign.';
+  document.getElementById('success').style.display='block';
+  document.getElementById('signbtn').disabled=true;
+  document.getElementById('signbtn').innerHTML='<i class="ti ti-check"></i> Confirmado';
+  document.getElementById('signbtn').style.background='var(--olive)';
+  document.getElementById('bolo-link').onclick=function(){window.open(BOLO_LINKS[tipoSel],'_blank')};
+  document.getElementById('gform-link').href=GFORM;
+}
+
+</script>
+</body>
+</html>
